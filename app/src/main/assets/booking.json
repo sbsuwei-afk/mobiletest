@@ -1,0 +1,51 @@
+{
+    "data": {
+        "curPage": 1,
+        "total": 1,
+        "data":
+        [
+            {
+                "id": 1,
+                "originAndDestinationPair":
+                {
+                    "destination":
+                    {
+                        "code": "BBB",
+                        "displayName": "BBB DisplayName",
+                        "url": "www.ship.com"
+                    },
+                    "destinationCity": "BBB City",
+                    "origin":
+                    {
+                        "code": "AAA",
+                        "displayName": "AAA DisplayName",
+                        "url": "www.ship.com"
+                    },
+                    "originCity": "AAA City"
+                }
+            },
+            {
+                "id": 2,
+                "originAndDestinationPair":
+                {
+                    "destination":
+                    {
+                        "code": "CCC",
+                        "displayName": "CCC DisplayName",
+                        "url": "www.ship.com"
+                    },
+                    "destinationCity": "CCC",
+                    "origin":
+                    {
+                        "code": "BBB",
+                        "displayName": "BBB DisplayName",
+                        "url": "www.ship.com"
+                    },
+                    "originCity": "BBB City"
+                }
+            }
+        ]
+    },
+    "errorCode": 0,
+    "errorMsg": ""
+}
