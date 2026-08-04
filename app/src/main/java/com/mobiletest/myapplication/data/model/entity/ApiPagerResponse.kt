@@ -14,7 +14,11 @@ data class ApiPagerResponse<T>(
     var over: Boolean,
     var pageCount: Int,
     var size: Int,
-    var total: Int
+    var total: Int,
+    /** Cache lifetime returned by the service, in seconds. */
+    var duration: Long = 0,
+    /** Optional absolute cache expiry time in ISO-8601 format. */
+    var expiryTime: String? = null
 ) : BasePage<T>() {
     override fun getPageData() = data
     override fun isRefresh() = offset == 0

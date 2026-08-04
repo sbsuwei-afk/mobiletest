@@ -40,12 +40,17 @@ abstract class BasePageListActivity<VM : BaseViewModel, VB: ViewBinding,T> : Bas
             includeBinding = IncludeRecyclerviewBinding.bind(it)
         } ?: throw IllegalArgumentException("请调用 bindIncludeList() 绑定分页布局 ")
         refresh.refresh {
-            getList(true)
+            getList(isRefresh = true, forceRefresh = true)
         }.loadMore {
             getList(false)
         }
         setupAdapter(rv)
-        onLoadRetry()
+    }
+
+    /** Re-entering the page always goes through the repository data entry point. */
+    override fun onStart() {
+        super.onStart()
+        getList(isRefresh = true, loadingXml = rv.bindingAdapter.itemCount == 0)
     }
 
     /**
@@ -64,8 +69,12 @@ abstract class BasePageListActivity<VM : BaseViewModel, VB: ViewBinding,T> : Bas
     /**
      * 根据请求到的数据做分页处理
      */
-    private fun getList(isRefresh: Boolean = true, loadingXml: Boolean = false) {
-        provideRequest(isRefresh, loadingXml).obs(this)  {
+    private fun getList(
+        isRefresh: Boolean = true,
+        loadingXml: Boolean = false,
+        forceRefresh: Boolean = false
+    ) {
+        provideRequest(isRefresh, loadingXml, forceRefresh).obs(this)  {
             onSuccess {
                 loadListSuccess(it,rv.bindingAdapter, refresh,this@BasePageListActivity)
             }
@@ -80,7 +89,11 @@ abstract class BasePageListActivity<VM : BaseViewModel, VB: ViewBinding,T> : Bas
      * @param isRefresh 是否是刷新请求
      * @param loadingXml 请求时是否展示loading布局
      */
-    abstract fun provideRequest(isRefresh: Boolean, loadingXml: Boolean): LiveData<ApiResult<ApiPagerResponse<Segment>>>
+    abstract fun provideRequest(
+        isRefresh: Boolean,
+        loadingXml: Boolean,
+        forceRefresh: Boolean
+    ): LiveData<ApiResult<ApiPagerResponse<Segment>>>
 
     /**
      * 子类配置 Adapter

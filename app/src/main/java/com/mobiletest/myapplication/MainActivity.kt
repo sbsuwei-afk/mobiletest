@@ -28,9 +28,10 @@ class MainActivity : BasePageListActivity<IntegralViewModel, ActivityMainBinding
 
     override fun provideRequest(
         isRefresh: Boolean,
-        loadingXml: Boolean
+        loadingXml: Boolean,
+        forceRefresh: Boolean
     ): LiveData<ApiResult<ApiPagerResponse<Segment>>> {
-        return mViewModel.getIntegralHistoryData(isRefresh,loadingXml)
+        return mViewModel.getIntegralHistoryData(isRefresh, loadingXml, forceRefresh)
     }
 
     override fun setupAdapter(rv: RecyclerView) {

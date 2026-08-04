@@ -19,12 +19,16 @@ class IntegralViewModel : BaseViewModel() {
 
 
 
-    fun getIntegralHistoryData(refresh: Boolean = true,loadingXml: Boolean = false)  = request {
+    fun getIntegralHistoryData(
+        refresh: Boolean = true,
+        loadingXml: Boolean = false,
+        forceRefresh: Boolean = false
+    ) = request {
         if(refresh){
             pageNo = 1
         }
         onRequest{
-            IntegralRepository.integralHistory(pageNo).await().also { pageNo++ }
+            IntegralRepository.integralHistory(pageNo, forceRefresh).also { pageNo++ }
 
 
         }
